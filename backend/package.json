@@ -1,0 +1,17 @@
+{
+  "name": "backend",
+  "private": true,
+  "workspaces": [
+    "apps/api-gateway",
+    "apps/user-service",
+    "apps/events-service",
+    "apps/booking-service",
+    "apps/payment-service"
+  ],
+  "scripts": {
+    "dev": "concurrently -n gateway,users,events,bookings,payments -c blue,green,yellow,magenta,cyan \"npm run dev -w apps/api-gateway\" \"npm run dev -w apps/user-service\" \"npm run dev -w apps/events-service\" \"npm run dev -w apps/booking-service\" \"npm run dev -w apps/payment-service\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
