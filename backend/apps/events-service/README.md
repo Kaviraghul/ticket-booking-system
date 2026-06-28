@@ -326,3 +326,18 @@ Event Service owns
 9. Show
 10. ShowSeatType
 # I would NOT keep it here. Why? Because ShowSeat is inventory. Inventory changes constantly. That is Booking Service's responsibility.
+
+City
+│
+├── Theater
+│      │
+│      ├── Auditorium
+│      │       │
+│      │       ├── Seat
+│      │       └── Show
+│      │               │
+│      │               ├── Movie
+│      │               ├── ShowSeat
+│      │               └── ShowSeatType
+│
+└── Artist
