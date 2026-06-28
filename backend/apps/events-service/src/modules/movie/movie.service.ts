@@ -1,6 +1,8 @@
+import { AppError } from "@ticket-booking/shared/dist/errors/AppErrors";
 import { CreateMovieDto } from "./dto/create-movie.dto";
 import { UpdateMovieDto } from "./dto/update-movie.dto";
 import { MovieRepository } from "./movie.repository";
+import { HttpStatus } from "@ticket-booking/shared/dist/constants/HttpStatus";
 
 export class MovieService {
 
@@ -11,14 +13,26 @@ export class MovieService {
         const existingMovie = await this.repository.findByTitle(movie.title);
 
         if (existingMovie) {
-            throw new Error("Movie already exists");
+            throw new AppError(
+                    HttpStatus.CONFLICT,
+                    "Movie already exists"
+                );
         }
 
         return this.repository.create(movie);
     }
 
     async getMovie(id: string) {
-        return this.repository.findById(id);
+        const movie = await this.repository.findById(id);
+
+        if (!movie) {
+            throw new AppError(
+                HttpStatus.NOT_FOUND,
+                "Movie not found"
+            );
+        }
+        
+        return movie;
     }
 
     async getMovies(filter: any, page: number, limit: number) {
@@ -40,7 +54,7 @@ export class MovieService {
             limit,
         };
     }
-
+    
     async updateMovie(
         id: string,
         movie: UpdateMovieDto

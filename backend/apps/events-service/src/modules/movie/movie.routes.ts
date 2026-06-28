@@ -1,18 +1,19 @@
 import { Router } from "express";
 import { MovieController } from "./movie.controller";
+import { asyncHandler } from "@ticket-booking/shared/dist/middleware/asyncHandler";
 
 const router = Router();
 
 const movieController = new MovieController();
 
-router.post("/", movieController.createMovie);
+router.post("/", asyncHandler(movieController.createMovie));
 
-router.get("/", movieController.getMovies);
+router.get("/", asyncHandler(movieController.getMovies));
 
-router.get("/:id", movieController.getMovie);
+router.get("/:id", asyncHandler(movieController.getMovie));
 
-router.put("/:id", movieController.updateMovie);
+router.put("/:id", asyncHandler(movieController.updateMovie));
 
-router.delete("/:id", movieController.deleteMovie);
+router.delete("/:id", asyncHandler(movieController.deleteMovie));
 
 export default router;

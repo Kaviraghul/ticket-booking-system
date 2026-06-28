@@ -3,9 +3,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppError = void 0;
 class AppError extends Error {
     statusCode;
+    isOperational;
     constructor(statusCode, message) {
         super(message);
         this.statusCode = statusCode;
+        this.isOperational = true;
         Error.captureStackTrace(this, this.constructor);
     }
 }

@@ -1,11 +1,13 @@
 export class AppError extends Error {
+  public readonly statusCode: number;
+  public readonly isOperational: boolean;
 
-    constructor(
-        public readonly statusCode: number,
-        message: string
-    ) {
-        super(message);
+  constructor(statusCode: number, message: string) {
+    super(message);
 
-        Error.captureStackTrace(this, this.constructor);
-    }
+    this.statusCode = statusCode;
+    this.isOperational = true;
+
+    Error.captureStackTrace(this, this.constructor);
+  }
 }
