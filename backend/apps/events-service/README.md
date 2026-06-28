@@ -311,3 +311,18 @@ User
       ├── ShowSeat
       └── Payment(s)
 ```
+
+
+---------------------------------------------------
+Event Service owns
+1. Movie
+2. Artist
+3. Genre
+4. Language
+5. City
+6. Theater
+7. Auditorium
+8. Seat
+9. Show
+10. ShowSeatType
+# I would NOT keep it here. Why? Because ShowSeat is inventory. Inventory changes constantly. That is Booking Service's responsibility.

@@ -1,34 +1,19 @@
-import dotenv from "dotenv";
-dotenv.config();
+import app from "./app";
+import { connectDatabase } from "./config/database";
+import { env } from "./config/env";
+import { logger } from "@ticket-booking/shared";
 
-import cors from "cors";
-import express from "express";
+async function bootstrap() {
+  try {
+    await connectDatabase();
 
-const app = express();
-const port = Number(process.env.PORT || 4002);
-const serviceName = process.env.SERVICE_NAME || "events-service";
+    app.listen(env.PORT, () => {
+      logger.info(`🚀 ${env.SERVICE_NAME} running on port ${env.PORT}`);
+    });
+  } catch (error) {
+    logger.error("❌ Application startup failed.");
+    process.exit(1);
+  }
+}
 
-app.use(cors());
-app.use(express.json());
-
-app.get("/health", (_req, res) => {
-  res.status(200).json({
-    service: serviceName,
-    status: "ok",
-    timestamp: new Date().toISOString(),
-  });
-});
-
-app.get("/events", (_req, res) => {
-  res.json({
-    service: serviceName,
-    events: [
-      { id: "e1", title: "Music Night", availableSeats: 120 },
-      { id: "e2", title: "Startup Meetup", availableSeats: 80 },
-    ],
-  });
-});
-
-app.listen(port, () => {
-  console.log(`${serviceName} running on port ${port}`);
-});
+bootstrap();
